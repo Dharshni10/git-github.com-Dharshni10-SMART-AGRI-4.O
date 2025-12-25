@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Plant AI — Login</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-page">
+  <div class="bg-gradient"></div>
+
+  <main class="glass-card login-card">
+    <div class="brand">
+      <div class="logo-glow">🌱</div>
+      <h1>Plant AI</h1>
+      <p class="muted">Smart Plant Disease Detection</p>
+    </div>
+
+    <form method="POST" class="login-form" autocomplete="off">
+      {% if error %}
+        <div class="alert">{{ error }}</div>
+      {% endif %}
+      <div class="input-row">
+        <label>Username</label>
+        <input name="username" type="text" placeholder="username" required />
+      </div>
+
+      <div class="input-row">
+        <label>Password</label>
+        <input name="password" type="password" placeholder="your password" required />
+      </div>
+
+      <button class="btn primary-btn" type="submit">Sign In</button>
+
+      <div class="login-foot">
+        <span class="muted">Don't have an account?</span>
+        <button type="button" class="btn ghost-btn" onclick="fakeSignup()">Create account</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

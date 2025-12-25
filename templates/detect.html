@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Plant AI — Detect</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="app-body">
+  <div class="bg-gradient"></div>
+
+  <aside class="sidebar glass-card">
+    <div class="side-top">
+      <div class="logo-compact">🌿</div>
+      <h3>Plant AI</h3>
+    </div>
+
+    <nav class="side-nav">
+      <a href="{{ url_for('dashboard') }}" class="nav-item">Dashboard</a>
+      <a href="{{ url_for('detect') }}" class="nav-item active">Disease Detection</a>
+      <a href="{{ url_for('logout') }}" class="nav-item danger">Logout</a>
+    </nav>
+
+    <div class="side-footer muted">Upload images for quick results</div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar glass-card">
+      <h2>Disease Detection</h2>
+      <p class="muted">Upload clear leaf images (close-up, single leaf preferred)</p>
+    </header>
+
+    <section class="detect-grid">
+      <div class="uploader glass-card dropzone" id="dropzone">
+        <div class="preview-wrap">
+          <div id="imgPreview" class="img-circle">
+            <div class="placeholder">Drop or Click</div>
+          </div>
+        </div>
+
+        <form id="uploadForm" action="{{ url_for('detect') }}" method="POST" enctype="multipart/form-data">
+          <input id="fileInput" name="image" type="file" accept="image/*" hidden />
+          <div class="controls">
+            <label for="fileInput" class="btn ghost-btn">Choose Image</label>
+            <button class="btn primary-btn" type="submit">Predict</button>
+          </div>
+        </form>
+
+        <div class="hint muted">Tip: Use bright natural light & avoid background clutter.</div>
+      </div>
+
+      <div class="result-card glass-card">
+        {% if error %}
+          <div class="alert">{{ error }}</div>
+        {% endif %}
+
+        {% if result %}
+          <div class="result-header">
+            <h3>Prediction</h3>
+            <div class="badge">{{ confidence }}%</div>
+          </div>
+
+          <div class="result-body">
+            <div class="result-image">
+              <img src="{{ img_path }}" alt="Uploaded leaf" />
+            </div>
+            <div class="result-meta">
+              <h2 class="disease-name">{{ result }}</h2>
+              <p class="muted">Suggested action:</p>
+              <ul>
+                <li>Isolate affected plants</li>
+                <li>Prune damaged leaves</li>
+                <li>Apply recommended organic fungicide</li>
+              </ul>
+            </div>
+          </div>
+        {% else %}
+          <div class="empty-state muted">
+            No prediction yet. Upload a leaf image to get started.
+          </div>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

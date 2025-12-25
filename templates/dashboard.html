@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Plant AI — Dashboard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="app-body">
+
+  <!-- Background gradient + subtle particles -->
+  <div class="bg-gradient"></div>
+
+  <aside class="sidebar glass-card">
+    <div class="side-top">
+      <div class="logo-compact">🌿</div>
+      <h3>Plant AI</h3>
+    </div>
+
+    <nav class="side-nav">
+      <a href="{{ url_for('dashboard') }}" class="nav-item active">Dashboard</a>
+      <a href="{{ url_for('detect') }}" class="nav-item">Disease Detection</a>
+      <a href="{{ url_for('logout') }}" class="nav-item danger">Logout</a>
+    </nav>
+
+    <div class="side-footer muted">Logged in as <strong>{{ user }}</strong></div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar glass-card">
+      <h2>Welcome back, {{ user }} 👋</h2>
+      <div class="top-actions">
+        <div class="stat mini-card">
+          <div class="stat-title">Models</div>
+          <div class="stat-value">{{ stats.models }}</div>
+        </div>
+        <div class="stat mini-card">
+          <div class="stat-title">Accuracy</div>
+          <div class="stat-value">{{ stats.accuracy }}</div>
+        </div>
+        <div class="stat mini-card">
+          <div class="stat-title">Uploads Today</div>
+          <div class="stat-value">{{ stats.uploads_today }}</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid">
+      <article class="big-card glass-card glow">
+        <h3>Quick Detect</h3>
+        <p class="muted">Upload a leaf image and get instant diagnosis.</p>
+        <a class="btn primary-btn" href="{{ url_for('detect') }}">Go to Detection</a>
+      </article>
+
+      <article class="analytics glass-card">
+        <h3>Recent Activity</h3>
+        <ul class="activity-list">
+          <li>Tomato — Early Blight <span class="muted">2 hours ago</span></li>
+          <li>Potato — Late Blight <span class="muted">6 hours ago</span></li>
+          <li>Wheat — Rust <span class="muted">yesterday</span></li>
+        </ul>
+      </article>
+
+      <article class="model-card glass-card">
+        <h3>Model Status</h3>
+        <div class="model-inner">
+          <div class="model-item">
+            <div class="model-name">ResNet-Plant</div>
+            <div class="model-metric">Acc: {{ stats.accuracy }}</div>
+          </div>
+          <div class="model-visual">
+            <div class="ring"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
